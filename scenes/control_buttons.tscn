@@ -1,0 +1,240 @@
+[gd_scene load_steps=21 format=3 uid="uid://ycpd136tl2ou"]
+
+[ext_resource type="Script" uid="uid://bnbygyfddf8ij" path="res://scenes/control_buttons.gd" id="1_fkw2s"]
+[ext_resource type="Texture2D" uid="uid://0lil88h13cp8" path="res://assets/line-light/lineLight43.png" id="2_hfsxc"]
+[ext_resource type="Texture2D" uid="uid://cj6h68bhg3j22" path="res://assets/line-light/lineLight22.png" id="3_sd5ls"]
+[ext_resource type="Texture2D" uid="uid://dqulvt188h2j4" path="res://assets/line-light/lineLight23.png" id="4_hv5g7"]
+[ext_resource type="Texture2D" uid="uid://duwfbs3pudi52" path="res://assets/line-light/lineLight33.png" id="5_sd5ls"]
+[ext_resource type="Texture2D" uid="uid://rrsdg3frj747" path="res://assets/line-light/lineLight12.png" id="6_aq5ie"]
+[ext_resource type="Texture2D" uid="uid://d3yrqps6v76lj" path="res://assets/line-light/lineLight14.png" id="7_72m1g"]
+[ext_resource type="Texture2D" uid="uid://cranphfe6wyu0" path="res://assets/line-light/lineLight45.png" id="8_rrxfo"]
+[ext_resource type="Script" uid="uid://dkj1e5t2sasnt" path="res://scenes/audio_control.gd" id="9_fttgf"]
+[ext_resource type="Texture2D" uid="uid://bgodvf6hbrfrs" path="res://assets/line-light/lineLight11.png" id="10_7pgl4"]
+[ext_resource type="Script" uid="uid://2bisdfoqr7fn" path="res://scenes/fullsceen_control.gd" id="11_g36u4"]
+[ext_resource type="Texture2D" uid="uid://b3uj548c7p4s1" path="res://assets/line-light/lineLight28.png" id="12_s67u4"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_rqhde"]
+color = Color(0.95993, 0.970098, 0.996086, 1)
+thickness = 4
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_agr31"]
+color = Color(0, 0, 0.976471, 1)
+thickness = 4
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_g333n"]
+color = Color(0, 0, 0.976471, 1)
+thickness = 4
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_g17ab"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rrxfo"]
+bg_color = Color(0.477484, 0.285234, 0.490274, 0.980392)
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fttgf"]
+bg_color = Color(0.843137, 0.458824, 0.411765, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 32
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 32
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7pgl4"]
+bg_color = Color(0.313726, 0.6, 0.984314, 0.188235)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g36u4"]
+bg_color = Color(0.313726, 0.6, 0.984314, 0.188235)
+
+[node name="ControlButtons" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fkw2s")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="TimerLabel" type="Label" parent="CanvasLayer"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -230.0
+offset_right = 157.0
+offset_bottom = 90.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 64
+text = "00:00:00"
+
+[node name="ScoreLabel" type="Label" parent="CanvasLayer"]
+offset_left = 869.0
+offset_top = 3.0
+offset_right = 1074.0
+offset_bottom = 91.0
+theme_override_font_sizes/font_size = 64
+text = "Coins:"
+
+[node name="jump" type="TouchScreenButton" parent="CanvasLayer"]
+position = Vector2(96, 466)
+scale = Vector2(1.5, 1.5)
+texture_normal = ExtResource("2_hfsxc")
+action = "jump"
+
+[node name="left" type="TouchScreenButton" parent="CanvasLayer"]
+position = Vector2(919, 471)
+scale = Vector2(1.5, 1.5)
+texture_normal = ExtResource("3_sd5ls")
+action = "left"
+
+[node name="right" type="TouchScreenButton" parent="CanvasLayer"]
+position = Vector2(1090, 471)
+scale = Vector2(1.5, 1.5)
+texture_normal = ExtResource("4_hv5g7")
+action = "right"
+
+[node name="Back" type="TouchScreenButton" parent="CanvasLayer"]
+process_mode = 3
+position = Vector2(37, 14)
+scale = Vector2(1.5, 1.5)
+texture_normal = ExtResource("5_sd5ls")
+
+[node name="Pause" type="TouchScreenButton" parent="CanvasLayer"]
+process_mode = 3
+position = Vector2(1210, 14)
+scale = Vector2(1.5, 1.5)
+texture_normal = ExtResource("6_aq5ie")
+passby_press = true
+
+[node name="Play" type="TouchScreenButton" parent="CanvasLayer"]
+process_mode = 3
+position = Vector2(1210, 14)
+scale = Vector2(1.5, 1.5)
+texture_normal = ExtResource("7_72m1g")
+
+[node name="Options" type="Panel" parent="CanvasLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -371.0
+offset_top = -192.5
+offset_right = 371.0
+offset_bottom = 192.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Back" type="TouchScreenButton" parent="CanvasLayer/Options"]
+process_mode = 1
+position = Vector2(11, 6.5)
+texture_normal = ExtResource("8_rrxfo")
+
+[node name="Label" type="Label" parent="CanvasLayer/Options"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -103.0
+offset_top = -2.5
+offset_right = 214.0
+offset_bottom = 76.5
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 50
+text = "Options"
+
+[node name="audio control" type="HSlider" parent="CanvasLayer/Options"]
+process_mode = 3
+layout_mode = 0
+offset_left = 224.0
+offset_top = 133.0
+offset_right = 526.0
+offset_bottom = 158.0
+theme_override_styles/slider = SubResource("StyleBoxLine_rqhde")
+theme_override_styles/grabber_area = SubResource("StyleBoxLine_agr31")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxLine_g333n")
+max_value = 1.0
+step = 0.05
+value = 1.0
+ticks_on_borders = true
+script = ExtResource("9_fttgf")
+audio_bus_name = "music"
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Options/audio control"]
+position = Vector2(-32, 11)
+texture = ExtResource("10_7pgl4")
+
+[node name="fullsceen control" type="CheckButton" parent="CanvasLayer/Options"]
+process_mode = 3
+layout_mode = 0
+offset_left = 216.0
+offset_top = 232.5
+offset_right = 512.0
+offset_bottom = 289.5
+theme_override_font_sizes/font_size = 33
+theme_override_styles/focus = SubResource("StyleBoxEmpty_g17ab")
+button_pressed = true
+text = "Full screen"
+script = ExtResource("11_g36u4")
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Options/fullsceen control"]
+position = Vector2(-25, 29)
+texture = ExtResource("12_s67u4")
+
+[node name="CongratsLabel" type="Label" parent="CanvasLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -376.0
+offset_top = -243.0
+offset_right = 238.0
+offset_bottom = 79.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxFlat_rrxfo")
+text = "    ✨✨Congrats!! 
+     you have Got 😏 
+          x Coins "
+
+[node name="OkButton" type="Button" parent="CanvasLayer/CongratsLabel"]
+process_mode = 3
+layout_mode = 0
+offset_left = 476.0
+offset_top = 205.0
+offset_right = 588.0
+offset_bottom = 299.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 64
+theme_override_styles/hover = SubResource("StyleBoxFlat_fttgf")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_fttgf")
+theme_override_styles/normal = SubResource("StyleBoxFlat_fttgf")
+text = "Ok"
+
+[node name="FinishButton" type="Button" parent="CanvasLayer"]
+offset_top = 138.0
+offset_right = 129.0
+offset_bottom = 208.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 32
+theme_override_styles/hover = SubResource("StyleBoxFlat_7pgl4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_7pgl4")
+theme_override_styles/normal = SubResource("StyleBoxFlat_g36u4")
+text = "Finish"
+
+[node name="GameTimer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="pressed" from="CanvasLayer/Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="CanvasLayer/Pause" to="." method="_on_pause_pressed"]
+[connection signal="pressed" from="CanvasLayer/Play" to="." method="_on_play_pressed"]
+[connection signal="value_changed" from="CanvasLayer/Options/audio control" to="CanvasLayer/Options/audio control" method="_on_value_changed"]
+[connection signal="toggled" from="CanvasLayer/Options/fullsceen control" to="CanvasLayer/Options/fullsceen control" method="_on_toggled"]
+[connection signal="pressed" from="CanvasLayer/CongratsLabel/OkButton" to="." method="_on_ok_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/CongratsLabel/OkButton" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/FinishButton" to="." method="_on_finish_button_pressed"]
+[connection signal="timeout" from="GameTimer" to="." method="_on_game_timer_timeout"]

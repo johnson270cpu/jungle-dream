@@ -1,0 +1,282 @@
+[gd_scene format=3 uid="uid://s6sjrdv6jggv"]
+
+[ext_resource type="Script" uid="uid://blwqicl241nh8" path="res://scenes/main_menu.gd" id="1_bqqt6"]
+[ext_resource type="Texture2D" uid="uid://b2jf6dnbw6acp" path="res://assets/Screenshot (327).png" id="1_ekxnf"]
+[ext_resource type="FontFile" uid="uid://diba78l73jsjj" path="res://assets/brackeys_platformer_assets/brackeys_platformer_assets/fonts/PixelOperator8-Bold.ttf" id="2_bqqt6"]
+[ext_resource type="Texture2D" uid="uid://b0igh6beis26n" path="res://assets/line-light/lineLight40.png" id="3_flqon"]
+[ext_resource type="Texture2D" uid="uid://bynb5v3bsupu3" path="res://assets/line-light/lineLight20.png" id="4_flqon"]
+[ext_resource type="Script" uid="uid://dkj1e5t2sasnt" path="res://scenes/audio_control.gd" id="5_8ln24"]
+[ext_resource type="Texture2D" uid="uid://duwfbs3pudi52" path="res://assets/line-light/lineLight33.png" id="5_rcqid"]
+[ext_resource type="Texture2D" uid="uid://bgodvf6hbrfrs" path="res://assets/line-light/lineLight11.png" id="6_oa1go"]
+[ext_resource type="Script" uid="uid://2bisdfoqr7fn" path="res://scenes/fullsceen_control.gd" id="6_rtw2f"]
+[ext_resource type="Texture2D" uid="uid://cranphfe6wyu0" path="res://assets/line-light/lineLight45.png" id="8_1ajci"]
+[ext_resource type="Texture2D" uid="uid://b3uj548c7p4s1" path="res://assets/line-light/lineLight28.png" id="12_7b55j"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wu84c"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_8ln24"]
+color = Color(0.95993, 0.970098, 0.996086, 1)
+thickness = 4
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_rtw2f"]
+color = Color(0, 0, 0.976471, 1)
+thickness = 4
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_oa1go"]
+color = Color(0, 0, 0.976471, 1)
+thickness = 4
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rtw2f"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5pajh"]
+bg_color = Color(0.309804, 0.701961, 0.262745, 0.835294)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rcqid"]
+bg_color = Color(0.839052, 0.508703, 0.228802, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0.952941, 0.368627, 0, 0.976471)
+shadow_size = 6
+shadow_offset = Vector2(-5, 4)
+
+[node name="Main_menu" type="Control" unique_id=1804344869]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_bqqt6")
+
+[node name="background" type="Panel" parent="." unique_id=1265960315]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_wu84c")
+
+[node name="Screenshot(327)" type="Sprite2D" parent="background" unique_id=803409622]
+position = Vector2(654.5, 324)
+scale = Vector2(1.13819, 1.03448)
+texture = ExtResource("1_ekxnf")
+
+[node name="main buttons" type="VBoxContainer" parent="." unique_id=1351967873]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 42.0
+offset_top = -181.0
+offset_right = 570.0
+offset_bottom = 181.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+
+[node name="Start" type="TouchScreenButton" parent="main buttons" unique_id=2083962161]
+process_mode = 3
+position = Vector2(-160, -15)
+scale = Vector2(2, 2)
+texture_normal = ExtResource("3_flqon")
+
+[node name="Setting" type="TouchScreenButton" parent="main buttons" unique_id=2022567709]
+process_mode = 3
+position = Vector2(0, 114)
+scale = Vector2(2, 2)
+texture_normal = ExtResource("4_flqon")
+
+[node name="Label" type="Label" parent="main buttons/Setting" unique_id=1726329166]
+offset_left = -130.0
+offset_top = 1.5
+offset_right = -6.0
+offset_bottom = 46.5
+theme_override_font_sizes/font_size = 32
+text = "Settings"
+metadata/_edit_use_anchors_ = true
+
+[node name="Exit" type="TouchScreenButton" parent="main buttons" unique_id=1812168097]
+process_mode = 3
+position = Vector2(0, 242)
+scale = Vector2(2, 2)
+texture_normal = ExtResource("5_rcqid")
+
+[node name="Label" type="Label" parent="main buttons/Exit" unique_id=94907733]
+offset_left = -75.0
+offset_right = -18.0
+offset_bottom = 45.0
+theme_override_font_sizes/font_size = 32
+text = "Exit"
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="." unique_id=1724402129]
+layout_mode = 0
+offset_left = 239.0
+offset_top = 31.0
+offset_right = 967.0
+offset_bottom = 116.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 10
+theme_override_fonts/font = ExtResource("2_bqqt6")
+theme_override_font_sizes/font_size = 64
+text = "Jungle Dream"
+
+[node name="Options" type="Panel" parent="." unique_id=1792102925]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -371.0
+offset_top = -192.5
+offset_right = 371.0
+offset_bottom = 192.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Back" type="TouchScreenButton" parent="Options" unique_id=213227040]
+process_mode = 3
+position = Vector2(0, 11.5)
+texture_normal = ExtResource("8_1ajci")
+
+[node name="Label" type="Label" parent="Options" unique_id=270219397]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -103.0
+offset_top = -2.5
+offset_right = 214.0
+offset_bottom = 76.5
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 50
+text = "Options"
+
+[node name="audio control" type="HSlider" parent="Options" unique_id=733500791]
+layout_mode = 0
+offset_left = 224.0
+offset_top = 133.0
+offset_right = 526.0
+offset_bottom = 158.0
+theme_override_styles/slider = SubResource("StyleBoxLine_8ln24")
+theme_override_styles/grabber_area = SubResource("StyleBoxLine_rtw2f")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxLine_oa1go")
+max_value = 1.0
+step = 0.05
+value = 1.0
+ticks_on_borders = true
+script = ExtResource("5_8ln24")
+audio_bus_name = "music"
+
+[node name="Sprite2D" type="Sprite2D" parent="Options/audio control" unique_id=1177902493]
+position = Vector2(-32, 11)
+texture = ExtResource("6_oa1go")
+
+[node name="fullsceen control" type="CheckButton" parent="Options" unique_id=1134493935]
+layout_mode = 0
+offset_left = 216.0
+offset_top = 232.5
+offset_right = 512.0
+offset_bottom = 289.5
+theme_override_font_sizes/font_size = 33
+theme_override_styles/focus = SubResource("StyleBoxEmpty_rtw2f")
+button_pressed = true
+text = "Full screen"
+script = ExtResource("6_rtw2f")
+
+[node name="Sprite2D" type="Sprite2D" parent="Options/fullsceen control" unique_id=1386374043]
+position = Vector2(-25, 29)
+texture = ExtResource("12_7b55j")
+
+[node name="Levels" type="Panel" parent="." unique_id=2065335983]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 86.0
+offset_top = 77.0
+offset_right = -74.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_5pajh")
+
+[node name="Back" type="TouchScreenButton" parent="Levels" unique_id=986312532]
+process_mode = 3
+position = Vector2(0, 11.5)
+texture_normal = ExtResource("8_1ajci")
+
+[node name="Label" type="Label" parent="Levels" unique_id=1229053410]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 64
+text = "Select Level"
+
+[node name="level1" type="Button" parent="Levels" unique_id=1407551257]
+layout_mode = 0
+offset_left = 153.0
+offset_top = 233.0
+offset_right = 399.0
+offset_bottom = 493.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_rcqid")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rcqid")
+theme_override_styles/hover = SubResource("StyleBoxFlat_rcqid")
+toggle_mode = true
+text = "Level 1
+Carry up"
+
+[node name="level2" type="Button" parent="Levels" unique_id=1776984779]
+layout_mode = 0
+offset_left = 492.0
+offset_top = 232.0
+offset_right = 736.0
+offset_bottom = 497.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_rcqid")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rcqid")
+theme_override_styles/hover = SubResource("StyleBoxFlat_rcqid")
+text = "Level 2
+Floating Hills"
+
+[node name="level3" type="Button" parent="Levels" unique_id=1470062844]
+layout_mode = 0
+offset_left = 829.0
+offset_top = 233.0
+offset_right = 1072.0
+offset_bottom = 494.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_rcqid")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rcqid")
+theme_override_styles/hover = SubResource("StyleBoxFlat_rcqid")
+text = "Level 3
+Puzzle Coin"
+
+[connection signal="pressed" from="main buttons/Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="main buttons/Setting" to="." method="_on_setting_pressed"]
+[connection signal="pressed" from="main buttons/Exit" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="Options/Back" to="." method="_on_back_pressed"]
+[connection signal="value_changed" from="Options/audio control" to="Options/audio control" method="_on_value_changed"]
+[connection signal="toggled" from="Options/fullsceen control" to="Options/fullsceen control" method="_on_toggled"]
+[connection signal="pressed" from="Levels/Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="Levels/level1" to="." method="_on_level_1_pressed"]
+[connection signal="pressed" from="Levels/level2" to="." method="_on_level_2_pressed"]
+[connection signal="pressed" from="Levels/level3" to="." method="_on_level_3_pressed"]

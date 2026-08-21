@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://cqi7u0v87qldm"]
+
+[ext_resource type="Texture2D" uid="uid://caxakgvsfbre6" path="res://assets/brackeys_platformer_assets/brackeys_platformer_assets/sprites/platforms.png" id="1_j52kc"]
+[ext_resource type="Script" uid="uid://bmss2vc81o52t" path="res://scripts/lift.gd" id="1_s4nly"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u127k"]
+size = Vector2(28.6666, 6.29508)
+
+[sub_resource type="ImageTexture" id="ImageTexture_s4nly"]
+
+[node name="lift" type="CharacterBody2D"]
+script = ExtResource("1_s4nly")
+
+[node name="RayCast2D" type="RayCast2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(238.5, 15)
+scale = Vector2(1.5, 0.953124)
+shape = SubResource("RectangleShape2D_u127k")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = SubResource("ImageTexture_s4nly")
+
+[node name="Platforms" type="Sprite2D" parent="Sprite2D"]
+light_mask = 4
+position = Vector2(240, 14.5)
+scale = Vector2(1.5, 0.953125)
+texture = ExtResource("1_j52kc")
+region_enabled = true
+region_rect = Rect2(15, 47, 34, 10)

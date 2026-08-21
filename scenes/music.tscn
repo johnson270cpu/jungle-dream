@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://doy18iswshv6"]
+
+[ext_resource type="AudioStream" uid="uid://bnnlx5voayjxh" path="res://assets/brackeys_platformer_assets/brackeys_platformer_assets/music/time_for_adventure.mp3" id="1_05ggv"]
+[ext_resource type="Script" uid="uid://lehegmbfhnow" path="res://scripts/music.gd" id="2_ibx2e"]
+
+[node name="music" type="AudioStreamPlayer2D"]
+stream = ExtResource("1_05ggv")
+autoplay = true
+max_distance = 3000.0
+bus = &"music"
+script = ExtResource("2_ibx2e")
+
+[connection signal="item_rect_changed" from="." to="." method="_on_item_rect_changed"]
+[connection signal="tree_exited" from="." to="." method="_on_tree_exited"]
